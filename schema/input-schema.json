@@ -1,0 +1,46 @@
+{
+  "title": "ESPN Scoreboards Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sport": {
+      "title": "Sport",
+      "type": "string",
+      "description": "ESPN sport family (football, basketball, baseball, hockey).",
+      "editor": "select",
+      "enum": [
+        "football",
+        "basketball",
+        "baseball",
+        "hockey"
+      ],
+      "enumTitles": [
+        "Football",
+        "Basketball",
+        "Baseball",
+        "Hockey"
+      ],
+      "default": "baseball",
+      "prefill": "baseball"
+    },
+    "league": {
+      "title": "League",
+      "type": "string",
+      "description": "ESPN league slug, for example mlb, nfl, nba, nhl.",
+      "editor": "textfield",
+      "default": "mlb",
+      "prefill": "mlb"
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "description": "Maximum scoreboard events saved to the default dataset.",
+      "editor": "number",
+      "default": 3,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": []
+}

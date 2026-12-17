@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "id",
+          "type_id",
+          "competitions_id",
+          "name",
+          "type_name",
+          "description",
+          "date",
+          "competitions_date",
+          "type",
+          "slug",
+          "uid",
+          "shortname",
+          "year",
+          "number",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "id": {
+            "label": "Id",
+            "format": "text"
+          },
+          "type_id": {
+            "label": "Type Id",
+            "format": "text"
+          },
+          "competitions_id": {
+            "label": "Competitions Id",
+            "format": "text"
+          },
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "type_name": {
+            "label": "Type Name",
+            "format": "text"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          },
+          "date": {
+            "label": "Date",
+            "format": "date"
+          },
+          "competitions_date": {
+            "label": "Competitions Date",
+            "format": "date"
+          },
+          "type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "slug": {
+            "label": "Slug",
+            "format": "text"
+          },
+          "uid": {
+            "label": "Uid",
+            "format": "text"
+          },
+          "shortname": {
+            "label": "Shortname",
+            "format": "text"
+          },
+          "year": {
+            "label": "Year",
+            "format": "text"
+          },
+          "number": {
+            "label": "Number",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

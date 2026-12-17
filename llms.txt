@@ -1,0 +1,54 @@
+# ESPN Scoreboards Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the ESPN Scoreboards Scraper Apify Actor. Returns current ESPN scoreboard events from site.api.espn.com as structured JSON with id, uid, name, short_name, date, status fields, season fields, week_number, competition_id, venue, neutral_site, attendance, sport, league, source, scraped_at, home and away team fields plus derived requested_sport, requested_league, is_fallback, status_bucket, home_score_number, away_score_number, score_margin, event_day_utc, source_api_url and run totals. Live sample run returned 3 MLB events on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/espn-scoreboards-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~espn-scoreboards-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start plus $0.0025 per result ($2.00 per 1,000 results); Bronze $0.00225; Silver $0.002125; Gold $0.002 ($1.60 per 1,000); Platinum $0.001875; Diamond $0.00175
+- Limits: sport is one of football, basketball, baseball, hockey (default and prefill baseball); league is an ESPN slug (default and prefill mlb); maxResults is 1 to 1000 (default and prefill 3)
+- Source: reads https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard through the Actor, which uses browser TLS impersonation because plain cloud HTTP clients can receive HTTP 403
+- Fallback: when the requested league has no events the Actor tries baseball/mlb, basketball/nba, hockey/nhl, football/nfl, football/college-football, basketball/mens-college-basketball in order and labels rows with the league used
+- Empty runs: when every league returns zero events the Actor finishes with an empty dataset, no sentinel row
+- Actual build 1.0.3 output fields: id, uid, name, short_name, date, status_id, status_name, status_description, status_state, season_year, season_type, season_slug, week_number, competition_id, venue, neutral_site, attendance, sport, league, source, scraped_at, home_team_id, home_team, home_team_abbr, home_score, home_winner, home_records, away_team_id, away_team, away_team_abbr, away_score, away_winner, away_records
+- Derived fields: requested_sport, requested_league, is_fallback, status_bucket, home_score_number, away_score_number, score_margin, event_day_utc, source_api_url, records_returned, unique_events, fallback_used, scheduled_count, live_count, final_count, unknown_status_count, venue_count, total_attendance
+- Last verified: 2026-12-17 against live actor kr1F73tyUX0XYTeWC, build 1.0.3, live run t4gFWc45TSYOWIf6C
+
+## Files
+
+- python/espn_scoreboards_cli.py: Python 3.9+ CLI, zero dependencies
+- node/espn_scoreboards_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run t4gFWc45TSYOWIf6C on 2026-12-17
+- skills/espn-scoreboards-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, customer voice, data rights and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"sport":"baseball","league":"mlb","maxResults":3}
+
+## Output fields
+
+id, uid, name, short_name, date, status_id, status_name, status_description, status_state, season_year, season_type, season_slug, week_number, competition_id, venue, neutral_site, attendance, sport, league, source, scraped_at, home_team_id, home_team, home_team_abbr, home_score, home_winner, home_records, away_team_id, away_team, away_team_abbr, away_score, away_winner, away_records. The starter adds requested_sport, requested_league, is_fallback, status_bucket, home_score_number, away_score_number, score_margin, event_day_utc, source_api_url, records_returned, unique_events, fallback_used, scheduled_count, live_count, final_count, unknown_status_count, venue_count and total_attendance.
+
+## Example commands
+
+python3 python/espn_scoreboards_cli.py --sport baseball --league mlb --max-results 3 --output games.json --csv games.csv
+node node/espn_scoreboards_cli.mjs --sport basketball --league nba --max-results 5 --output games.json --csv games.csv
+python3 python/espn_scoreboards_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + maxResults * $0.0025 and requests memory=512. With the default input (maxResults=3) the worst-case cap is $0.00755; maxResults=20 caps at $0.05005; maxResults=1000 caps at $2.50005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+The Actor reads ESPN's public scoreboard API. ESPN scoreboards remain subject to ESPN's terms and availability. Preserve source, scraped_at and event identifiers when republishing and do not imply ESPN endorsement. See https://www.espn.com/robots.txt and https://www.espn.com/ for ESPN's published policies.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/espn-scoreboards-scraper. Data source: https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard and https://www.espn.com/. Independent MIT-licensed starter, not an official ESPN or Apify product.

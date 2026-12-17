@@ -1,0 +1,54 @@
+{
+  "actor": {
+    "id": "kr1F73tyUX0XYTeWC",
+    "fullName": "benthepythondev/espn-scoreboards-scraper",
+    "title": "ESPN Scoreboards Scraper",
+    "url": "https://apify.com/benthepythondev/espn-scoreboards-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.0025,
+      "BRONZE": 0.00225,
+      "SILVER": 0.002125,
+      "GOLD": 0.002,
+      "PLATINUM": 0.001875,
+      "DIAMOND": 0.00175
+    }
+  },
+  "storeOffer": "from $2.00 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "kYMz95lveLsWlfiyd",
+    "buildNumber": "1.0.3",
+    "finishedAt": "2026-08-06T18:39:48.572Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "t4gFWc45TSYOWIf6C",
+    "datasetId": "xVtwtk6wtaxZpg3rg",
+    "input": {
+      "sport": "baseball",
+      "league": "mlb",
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T06:46:34.205Z",
+    "finishedAt": "2026-12-17T06:46:37.459Z",
+    "status": "SUCCEEDED",
+    "buildId": "kYMz95lveLsWlfiyd",
+    "buildNumber": "1.0.3",
+    "rows": 3
+  },
+  "verifiedAt": "2026-12-17"
+}
